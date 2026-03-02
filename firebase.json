@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "projectId": "vetrovintge-chat",
+  "emulatorsConfig": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "pubsub": {
+      "host": "127.0.0.1",
+      "port": 8085
+    },
+    "storage": {
+      "host": "127.0.0.1",
+      "port": 9199
+    },
+    "ui": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 4000
+    }
+  },
+  "hosting": {
+    "port": 5000,
+    "public": "build/web"
+  }
+}
