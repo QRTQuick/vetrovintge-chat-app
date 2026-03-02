@@ -50,7 +50,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_linter:
   build_runner: ^2.4.0
   hive_generator: ^2.0.0
   riverpod_generator: ^2.3.0
