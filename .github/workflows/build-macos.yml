@@ -21,6 +21,11 @@ jobs:
         with:
           flutter-version: '3.16.0'
 
+      - name: Install FlutterFire CLI
+        run: |
+          dart pub global activate flutterfire_cli
+          flutterfire configure --project=vetrovintge-chat-app || true
+
       - name: Get dependencies
         run: flutter pub get
 
@@ -37,7 +42,7 @@ jobs:
             vetrovintge-chat-v${{ github.run_number }}.dmg
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: macos-app
           path: vetrovintge-chat-v*.dmg

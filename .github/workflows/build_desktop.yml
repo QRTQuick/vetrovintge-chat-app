@@ -21,7 +21,7 @@ jobs:
       - name: Build exe
         run: flutter build windows --release
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: app-windows
           path: build/windows/runner/Release/*
@@ -40,7 +40,7 @@ jobs:
       - name: Build macOS
         run: flutter build macos --release
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: app-macos
           path: build/macos/Build/Products/Release/*

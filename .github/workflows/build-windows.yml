@@ -21,6 +21,11 @@ jobs:
         with:
           flutter-version: '3.16.0'
 
+      - name: Install FlutterFire CLI
+        run: |
+          dart pub global activate flutterfire_cli
+          flutterfire configure --project=vetrovintge-chat-app || true
+
       - name: Get dependencies
         run: flutter pub get
 
@@ -34,7 +39,7 @@ jobs:
           Compress-Archive -Path "build/windows/runner/Release/*" -DestinationPath $zipPath
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: windows-exe
           path: vetrovintge-chat-v*.zip

@@ -27,6 +27,12 @@ jobs:
         with:
           flutter-version: '3.16.0'
 
+      - name: Install FlutterFire CLI
+        run: |
+          dart pub global activate flutterfire_cli
+          # optionally configure Firebase automatically if credentials are available
+          flutterfire configure --project=vetrovintge-chat-app || true
+
       - name: Get dependencies
         run: flutter pub get
 
@@ -37,7 +43,7 @@ jobs:
             --split-per-abi
 
       - name: Upload APK artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: android-apk
           path: build/app/outputs/flutter-apk/
