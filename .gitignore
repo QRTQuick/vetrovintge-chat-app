@@ -1,54 +1,61 @@
 ```
-# Dependencies
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
-venv/
 env/
-ENV/
+venv/
 .venv/
+.ENV
+.ENV.local
 .env
 .env.local
 .env.*
-.env~*
-requirements.txt.bak
-
-# Testing
-.coverage
-coverage/
-htmlcov/
-.pytest_cache/
+.venv.bak
+venv.bak
+pip-log.txt
+pip-delete-this-directory.txt
 .tox/
-nox/
-nyc_output/
-coverage-final.json
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+*.tmp
+*.swp
+*.swo
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
+# Build artifacts
 dist/
-downloads/
-eggs/
+build/
+*.egg-info/
 .eggs/
+.installed.cfg
 lib/
 lib64/
 parts/
 sdist/
 var/
 wheels/
-*.egg-info/
-.installed.cfg
 *.egg
-MANIFEST
+.egg/
 
-# IDEs
+# IDE
 .vscode/
 .idea/
+*.iml
+*.ipr
+*.iws
+nbproject/
 
-# OS generated files
+# OS
 .DS_Store
 .DS_Store?
 ._*
@@ -56,20 +63,16 @@ MANIFEST
 .Trashes
 ehthumbs.db
 Thumbs.db
-Thumbs.db:encryptable
+desktop.ini
 
-# Environment variables
-.env
-.env.local
-.env.*
+# Web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+public/dist
+public/build
 
-# Logs
-*.log
-*.log.*
-
-# Backup files
-*.bak
-*.swp
-*.swo
-*~
+# Security
+secret.key
 ```

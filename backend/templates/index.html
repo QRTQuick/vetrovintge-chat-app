@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetroVintge Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <h1>VetroVintge Chat</h1>
+                
+                <!-- Login Form -->
+                <div id="login-form">
+                    <h2>Login</h2>
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <p class="switch-form">Don't have an account? <a href="#" id="show-register">Register</a></p>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="register-form" style="display: none;">
+                    <h2>Register</h2>
+                    <form id="register-form-element">
+                        <div class="form-group">
+                            <label for="register-username">Username</label>
+                            <input type="text" id="register-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                    <p class="switch-form">Already have an account? <a href="#" id="show-login">Login</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Screen -->
+        <div id="chat-screen" class="screen" style="display: none;">
+            <div class="chat-layout">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <h2>Chats</h2>
+                        <div class="user-info">
+                            <span id="current-user-name"></span>
+                            <button id="logout-btn" class="btn btn-small">Logout</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Users -->
+                    <div class="search-container">
+                        <input type="text" id="user-search" placeholder="Search users...">
+                        <div id="search-results" class="search-results"></div>
+                    </div>
+                    
+                    <!-- Chat List -->
+                    <div id="chat-list" class="chat-list">
+                        <!-- Chat items will be inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Main Chat Area -->
+                <div class="chat-main">
+                    <div id="no-chat-selected" class="no-chat-selected">
+                        <p>Select a chat to start messaging</p>
+                    </div>
+                    
+                    <div id="chat-active" class="chat-active" style="display: none;">
+                        <div class="chat-header">
+                            <div class="chat-header-info">
+                                <h3 id="chat-title"></h3>
+                                <span id="chat-status" class="status"></span>
+                            </div>
+                        </div>
+                        
+                        <div id="messages-container" class="messages-container">
+                            <!-- Messages will be inserted here -->
+                        </div>
+                        
+                        <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                            <span></span> is typing...
+                        </div>
+                        
+                        <div class="message-input-container">
+                            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                            <button id="send-message-btn" class="btn btn-primary">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template, send_from_directory
 from flask_cors import CORS
 from flask_socketio import SocketIO
 from config.database import db
@@ -11,7 +11,7 @@ import os
 
 
 def create_app(config_class=Config):
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder='../templates', static_folder='../static')
     app.config.from_object(config_class)
     
     # Ensure DATABASE_URL is set for testing
@@ -34,6 +34,11 @@ def create_app(config_class=Config):
     
     # Initialize Socket.IO events
     init_socketio_events(socketio)
+    
+    # Main route - serve the chat app
+    @app.route('/')
+    def index():
+        return render_template('index.html')
     
     # Health check endpoint
     @app.route('/api/health', methods=['GET'])
